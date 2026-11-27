@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-import huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download
 
 # Load trained model
 @st.cache_resource
