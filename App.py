@@ -1,9 +1,17 @@
 import streamlit as st
 import pandas as pd
-import joblib
+import huggingface_hub import hf_hub_download
 
 # Load trained model
-model = joblib.load("best_diabetes_model.pkl")
+@st.cache_resource
+def load_model():
+    model_path = hf_hub_download(
+        repo_id="Humerashaikh/Diabetes-prediction_model",
+        filename="best_diabetes_model.pkl"
+    )
+    return joblib.load(model_path)
+
+model = load_model()
 
 # Page configuration
 st.set_page_config(
