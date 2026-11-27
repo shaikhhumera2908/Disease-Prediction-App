@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import joblib
 from huggingface_hub import hf_hub_download
 
 # Load trained model
@@ -9,7 +10,6 @@ def load_model():
         repo_id="Humerashaikh/Diabetes-prediction_model",
         filename="best_diabetes_model.pkl"
     )
-    import joblib
     return joblib.load(model_path)
 
 model = load_model()
