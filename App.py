@@ -9,6 +9,7 @@ def load_model():
         repo_id="Humerashaikh/Diabetes-prediction_model",
         filename="best_diabetes_model.pkl"
     )
+    import joblib
     return joblib.load(model_path)
 
 model = load_model()
